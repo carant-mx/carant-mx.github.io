@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /guias/plantilla.html
+Sitemap: https://carant.com.mx/sitemap.xml
