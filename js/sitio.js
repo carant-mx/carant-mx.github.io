@@ -1,6 +1,6 @@
 /* CARANT · código compartido por todas las páginas */
 (()=>{
-const WA='523313392834';
+const WA='523349656467';
 const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 window.CARANT={WA,MAIL:'contacto@carant.com.mx',wa,reduce};
