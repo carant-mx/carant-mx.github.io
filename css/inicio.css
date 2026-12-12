@@ -2,7 +2,7 @@
 /* hero */
 .hero{position:relative;min-height:640px;overflow:hidden;border-bottom:1px solid var(--line)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero .in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(56px,9vw,104px) max(5vw,16px) 64px;display:flex;flex-direction:column;gap:24px;pointer-events:none}
+.hero .in{position:relative;max-width:calc(var(--W) + 2*var(--pad));margin:0 auto;padding:clamp(56px,9vw,104px) max(5vw,16px) 64px;display:flex;flex-direction:column;gap:24px;pointer-events:none}
 .hero .in>*{max-width:820px}
 .hero .in a{pointer-events:auto}
 .hero h1{font-size:clamp(54px,9vw,108px);line-height:.95;letter-spacing:-.03em;font-weight:700}
@@ -75,7 +75,8 @@
 .nt{display:flex;gap:20px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);text-decoration:none;transition:padding .25s}
 .nt:hover{padding-left:8px}.nt:hover b{color:var(--red)}
 .nt span{font-size:13px;color:var(--red);width:64px;flex:none}.nt b{font-weight:500;font-size:18px;transition:color .2s}
-.need{background:var(--wine);color:#fff;padding:clamp(24px,4vw,36px);display:flex;flex-direction:column;gap:14px}
+.need{background:#fff;color:var(--ink);border:1.5px solid var(--wine);padding:clamp(24px,4vw,36px);display:flex;flex-direction:column;gap:14px}
+.need li::marker{color:var(--wine)}
 .need ul{margin:0;padding-left:20px;opacity:.92}
 .need .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
 /* preguntas frecuentes */
@@ -114,3 +115,22 @@ textarea{min-height:110px;resize:vertical}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.proc .ax{clip-path:none}.steps .k{transform:none}.steps li b,.steps li span{opacity:1}html{scroll-behavior:auto}}
 .nt.soon{cursor:default}.nt.soon:hover{padding-left:0}.nt.soon b{color:var(--soft)}.nt.soon:hover b{color:var(--soft)}
 .nt em{font-style:normal;font-size:13px;color:var(--soft);margin-left:auto;flex:none}
+
+/* ---------- bandas de color a todo lo ancho ---------- */
+.band.vino{background-color:var(--wine);color:#fff;border-top:0;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px}
+.band.vino .proc .ax{background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 12px,transparent 12px 24px)}
+.band.vino .steps .k{background:#fff;box-shadow:0 0 0 5px var(--wine)}
+.band.vino .steps span{color:rgba(255,255,255,.75)}
+.band.vino .steps b{color:#fff}
+@media(max-width:760px){.band.vino .proc .ax{background:repeating-linear-gradient(180deg,rgba(255,255,255,.7) 0 12px,transparent 12px 24px)}}
+
+/* ---------- un solo llamado a cotizar al entrar ----------
+   Mientras el inicio está a la vista, el encabezado oculta Cotizar y WhatsApp;
+   aparecen al bajar, cuando el botón del inicio ya no se ve. */
+.hcta{transition:opacity .3s,transform .3s}
+body.atop .hcta{opacity:0;transform:translateY(-6px);pointer-events:none;visibility:hidden}
+.hero .acts{align-items:center;gap:22px}
+.walnk{display:inline-flex;align-items:center;gap:10px;color:var(--soft);font-size:15px;text-decoration:none;min-height:44px}
+.walnk b{color:var(--ink);font-weight:600;white-space:nowrap}
+.walnk:hover span{text-decoration:underline;text-decoration-color:#25D366;text-underline-offset:4px}
