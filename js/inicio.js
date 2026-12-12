@@ -106,3 +106,9 @@ document.querySelectorAll('.segs .seg,.ficha>.rv').forEach((c,i)=>c.style.setPro
  if(reduce){pr.style.setProperty('--p',1);LI.forEach(li=>li.classList.add('on'))}else{addEventListener('scroll',calc,{passive:true});addEventListener('resize',calc);calc()}}
 }
 })();
+
+/* encabezado: ocultar Cotizar/WhatsApp mientras se ven los botones del inicio */
+{const acts=document.querySelector('.hero .acts');
+ if(acts&&'IntersectionObserver' in window){document.body.classList.add('atop');
+  const heroObs=new IntersectionObserver(e=>document.body.classList.toggle('atop',e[0].isIntersecting),{rootMargin:'-70px 0px 0px 0px'});
+  heroObs.observe(acts)}}
