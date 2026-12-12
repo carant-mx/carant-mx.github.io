@@ -1,5 +1,5 @@
 /* CARANT · estilos compartidos por todas las páginas (variables, encabezado, botones, pie, WhatsApp, entradas) */
-:root{color-scheme:light;--bg:#FAFAF9;--ink:#2b2b2c;--soft:#5f5f61;--line:#d9d9db;--red:#B8002E;--wine:#632523;--gray:#515152;--white:#fff}
+:root{color-scheme:light;--W:1320px;--pad:max(5vw,16px);--bg:#FAFAF9;--ink:#2b2b2c;--soft:#5f5f61;--line:#d9d9db;--red:#B8002E;--wine:#632523;--gray:#515152;--white:#fff}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);
@@ -8,7 +8,7 @@ h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
 h2{font-size:clamp(28px,3.4vw,36px);font-weight:700}
 p{margin:0}
 .mono{font-family:"IBM Plex Sans",system-ui,sans-serif;font-weight:500}
-.wrap{max-width:1240px;margin:0 auto}
+.wrap{max-width:var(--W);margin:0 auto}
 .band{padding:clamp(48px,7vw,88px) max(5vw,16px)}
 .white{background:rgba(255,255,255,.75);border-top:1px solid var(--line)}
 .kick{font-size:13px;color:var(--red);letter-spacing:.02em}
@@ -22,7 +22,7 @@ a{color:inherit}
 /* header */
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
 header.sc{box-shadow:0 8px 24px -18px rgba(0,0,0,.5)}
-.nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px var(--pad);max-width:calc(var(--W) + 2*var(--pad));margin:0 auto}
 .brand{display:flex;align-items:center;gap:9px;margin-right:auto;text-decoration:none}
 .brand svg{height:38px;width:auto;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}.brand:hover svg{transform:rotate(-8deg)}
 .brand img{height:26px;width:auto}
